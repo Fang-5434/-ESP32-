@@ -1,0 +1,47 @@
+
+// ระบบรดน้ำต้นไม้อัตโนมัติด้วย ESP32
+
+#define SOIL_SENSOR 34
+#define RELAY_PIN 26
+
+// รีเลย์ส่วนใหญ่เป็นแบบ Active LOW
+#define RELAY_ON LOW
+#define RELAY_OFF HIGH
+
+int moistureValue = 0;
+int threshold = 2500;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(SOIL_SENSOR, INPUT);
+  pinMode(RELAY_PIN, OUTPUT);
+
+  // เริ่มต้นให้ปั๊มน้ำหยุดทำงาน
+  digitalWrite(RELAY_PIN, RELAY_OFF);
+}
+
+void loop() {
+
+  // อ่านค่าความชื้นจากเซนเซอร์
+  moistureValue = analogRead(SOIL_SENSOR);
+
+  Serial.print("Soil Moisture: ");
+  Serial.println(moistureValue);
+
+  // ตรวจสอบความชื้นในดิน
+  if (moistureValue > threshold) {
+
+    // ดินแห้ง สั่งเปิดปั๊มน้ำ
+    digitalWrite(RELAY_PIN, RELAY_ON);
+    Serial.println("Soil is dry - Pump ON");
+
+  } else {
+
+    // ดินชื้นเพียงพอ สั่งปิดปั๊มน้ำ
+    digitalWrite(RELAY_PIN, RELAY_OFF);
+    Serial.println("Soil is wet - Pump OFF");
+  }
+
+  delay(2000);
+}
