@@ -1,8 +1,8 @@
 
 // ระบบรดน้ำต้นไม้อัตโนมัติด้วย ESP32
 
-#define SOIL_SENSOR 34
-#define RELAY_PIN 26
+#define SOIL_SENSOR 36
+#define RELAY_PIN 10
 
 // รีเลย์ส่วนใหญ่เป็นแบบ Active LOW
 #define RELAY_ON LOW
